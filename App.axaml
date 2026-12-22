@@ -1,0 +1,264 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SideKod.App"
+             RequestedThemeVariant="Default">
+  <!-- Rənglər və üslublar: hamısı burada (docs/dizayn.md). İki palitra: açıq və tünd; mövzu ayarlardadır (Tema.cs).
+       Kod rəngi Reng.Al("ad") ilə, üslubu Classes ilə alır. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Fon" Color="#F4F6FA" />
+          <SolidColorBrush x:Key="Nav" Color="#FBFCFE" />
+          <SolidColorBrush x:Key="Kart" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="KartIkinci" Color="#F1F4F9" />
+          <SolidColorBrush x:Key="Ustunde" Color="#EEF2F7" />
+          <SolidColorBrush x:Key="Xett" Color="#E3E8EF" />
+          <SolidColorBrush x:Key="Yazi" Color="#0F172A" />
+          <SolidColorBrush x:Key="Solgun" Color="#64748B" />
+          <SolidColorBrush x:Key="Esas" Color="#2563EB" />
+          <SolidColorBrush x:Key="EsasUstunde" Color="#1D4ED8" />
+          <SolidColorBrush x:Key="EsasAciq" Color="#E0EAFF" />
+          <SolidColorBrush x:Key="EsasYazi" Color="#1D4ED8" />
+          <SolidColorBrush x:Key="Yasil" Color="#15803D" />
+          <SolidColorBrush x:Key="YasilAciq" Color="#DCFCE7" />
+          <SolidColorBrush x:Key="Qirmizi" Color="#DC2626" />
+          <SolidColorBrush x:Key="QirmiziAciq" Color="#FEE2E2" />
+          <SolidColorBrush x:Key="Sari" Color="#92400E" />
+          <SolidColorBrush x:Key="SariAciq" Color="#FEF3C7" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Fon" Color="#0B1220" />
+          <SolidColorBrush x:Key="Nav" Color="#0E1628" />
+          <SolidColorBrush x:Key="Kart" Color="#131C30" />
+          <SolidColorBrush x:Key="KartIkinci" Color="#1A2540" />
+          <SolidColorBrush x:Key="Ustunde" Color="#1C2842" />
+          <SolidColorBrush x:Key="Xett" Color="#24314C" />
+          <SolidColorBrush x:Key="Yazi" Color="#E6EBF3" />
+          <SolidColorBrush x:Key="Solgun" Color="#94A3B8" />
+          <SolidColorBrush x:Key="Esas" Color="#3B82F6" />
+          <SolidColorBrush x:Key="EsasUstunde" Color="#2563EB" />
+          <SolidColorBrush x:Key="EsasAciq" Color="#1B2B52" />
+          <SolidColorBrush x:Key="EsasYazi" Color="#93C5FD" />
+          <SolidColorBrush x:Key="Yasil" Color="#4ADE80" />
+          <SolidColorBrush x:Key="YasilAciq" Color="#123321" />
+          <SolidColorBrush x:Key="Qirmizi" Color="#F87171" />
+          <SolidColorBrush x:Key="QirmiziAciq" Color="#3A1717" />
+          <SolidColorBrush x:Key="Sari" Color="#FCD34D" />
+          <SolidColorBrush x:Key="SariAciq" Color="#3A2E0A" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <!-- Kənar xəttinin rəngləri mövzudan asılı deyil -->
+      <SolidColorBrush x:Key="XettYasil" Color="#22C55E" />
+      <SolidColorBrush x:Key="XettQirmizi" Color="#EF4444" />
+      <SolidColorBrush x:Key="XettGoy" Color="#3B82F6" />
+      <SolidColorBrush x:Key="Loqo" Color="#16233B" />
+      <FontFamily x:Key="Srift">Segoe UI Variable Text, Segoe UI, SF Pro Text, Helvetica Neue, Arial</FontFamily>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#2563EB" />
+        <ColorPaletteResources x:Key="Dark" Accent="#3B82F6" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource Srift}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+
+    <!-- Naviqasiya bəndi (böyük pəncərənin solu) -->
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Ustunde}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+    <Style Selector="Button.nav.secili /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource EsasAciq}" />
+      <Setter Property="Foreground" Value="{DynamicResource EsasYazi}" />
+    </Style>
+    <Style Selector="Button.nav.cixis">
+      <Setter Property="Foreground" Value="{DynamicResource Qirmizi}" />
+    </Style>
+    <Style Selector="Button.nav.cixis:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource QirmiziAciq}" />
+      <Setter Property="Foreground" Value="{DynamicResource Qirmizi}" />
+    </Style>
+
+    <!-- Kiçik ikon düyməsi (başlıqlar, panel) -->
+    <Style Selector="Button.ikon">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Solgun}" />
+      <Setter Property="Padding" Value="7" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.ikon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Ustunde}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+    <Style Selector="Button.ikon.secili /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource EsasAciq}" />
+      <Setter Property="Foreground" Value="{DynamicResource EsasYazi}" />
+    </Style>
+
+    <!-- Seqment seçimi: bir qutuda bir neçə düymə, seçilən ağ "ada" -->
+    <Style Selector="Border.seqmentler">
+      <Setter Property="Background" Value="{DynamicResource KartIkinci}" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="3" />
+    </Style>
+    <Style Selector="Button.seqment">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Solgun}" />
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.seqment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+    <Style Selector="Button.seqment.secili /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Kart}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+      <Setter Property="BoxShadow" Value="0 1 3 0 #22000000" />
+    </Style>
+    <Style Selector="Button.seqment.secili">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- Adi düymə (ikinci dərəcəli) -->
+    <Style Selector="Button.adi">
+      <Setter Property="Background" Value="{DynamicResource KartIkinci}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.adi:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Ustunde}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+
+    <!-- Təhlükəli əməl (çıxış): qırmızı fonda ağ -->
+    <Style Selector="Button.tehluke">
+      <Setter Property="Background" Value="#DC2626" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Padding" Value="16,7" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.tehluke:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B91C1C" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <!-- Əsas əməl (təhlükəsiz seçim): mavi fonda ağ -->
+    <Style Selector="Button.esas">
+      <Setter Property="Background" Value="{DynamicResource Esas}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Padding" Value="16,7" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.esas:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource EsasUstunde}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.esas.kicik">
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!-- Siyahı sətri (bufer, hazır mətnlər): şəffaf, üstündə və seçiləndə fon -->
+    <Style Selector="Button.setir">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+      <Setter Property="Padding" Value="8,7" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.setir:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Ustunde}" />
+      <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    </Style>
+    <Style Selector="Button.setir.secili /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource EsasAciq}" />
+    </Style>
+
+    <Style Selector="Button.adi.boyuk">
+      <Setter Property="Padding" Value="16,7" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- Dil kartı -->
+    <Style Selector="Button.dilKarti">
+      <Setter Property="Background" Value="{DynamicResource Kart}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Xett}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="MinWidth" Value="128" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.dilKarti:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Ustunde}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Xett}" />
+    </Style>
+    <Style Selector="Button.dilKarti.secili /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource EsasAciq}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Esas}" />
+    </Style>
+
+    <Style Selector="TextBlock.basliq">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.solgun">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Foreground" Value="{DynamicResource Solgun}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.bolme">
+      <Setter Property="FontSize" Value="10.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LetterSpacing" Value="0.8" />
+      <Setter Property="Foreground" Value="{DynamicResource Solgun}" />
+    </Style>
+    <Style Selector="Border.kart">
+      <Setter Property="Background" Value="{DynamicResource Kart}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Xett}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="Border.kutu">
+      <Setter Property="Background" Value="{DynamicResource KartIkinci}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,10" />
+    </Style>
+    <Style Selector="ToggleSwitch">
+      <Setter Property="OnContent" Value="{x:Null}" />
+      <Setter Property="OffContent" Value="{x:Null}" />
+      <Setter Property="MinWidth" Value="0" />
+    </Style>
+  </Application.Styles>
+</Application>

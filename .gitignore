@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+cixis/
+
+# Editor and local tool files
+.vs/
+.vscode/
+*.user
+
+# Local assistant notes (not part of the project)
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+.cursor/
+.github/copilot-instructions.md
